@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10051f">
+  <title>AutoMax | One Platform. Every Possibility.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="grid-overlay"></div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- SPLASH SCREEN -->
+  <section id="splash" class="screen splash-screen">
+    <div class="splash-content">
+      <div class="brand brand-large">
+        <span class="brand-mark">A</span>
+        <span>Auto<span class="gradient-text">Max</span></span>
+      </div>
+      <p class="tagline">One Platform. Every Possibility.</p>
+      <div class="loader"><span></span></div>
+    </div>
+  </section>
+
+  <!-- HOMEPAGE -->
+  <section id="landing" class="screen landing-screen hidden">
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">A</span>
+        <span>Auto<span class="gradient-text">Max</span></span>
+      </a>
+
+      <div class="topbar-tagline">
+        One Platform. Every Possibility.
+      </div>
+
+      <button class="button button-outline button-small" data-go="auth">
+        Sign in
+      </button>
+    </header>
+
+    <main class="hero-wrap">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          BUSINESS AUTOMATION, REIMAGINED
+        </div>
+
+        <h1>
+          Automate smarter.<br>
+          <span class="gradient-text">Grow bigger.</span>
+        </h1>
+
+        <p class="hero-description">
+          Your universal business automation platform for production
+          and services. Manage. Automate. Grow.
+        </p>
+
+        <div class="hero-actions">
+          <button class="button button-primary" data-go="auth">
+            Start Free Trial <span class="arrow">→</span>
+          </button>
+
+          <button class="button button-outline" id="exploreFeatures">
+            Explore Features <span class="arrow">→</span>
+          </button>
+        </div>
+
+        <div class="trust-line">
+          <span class="trust-icon">✦</span>
+          One connected workspace for every part of your business
+        </div>
+
+      </div>
+
+      <aside class="glass-card hero-card">
+
+        <div class="card-heading">
+          <span class="mini-bars"><i></i><i></i><i></i></span>
+          <h2>Your Business, Supercharged</h2>
+        </div>
+
+        <div class="feature-grid">
+
+          <div class="feature-tile">
+            <div class="feature-icon">ϟ</div>
+            <h3>Automate</h3>
+            <p>Save Time</p>
+          </div>
+
+          <div class="feature-tile">
+            <div class="feature-icon">▥</div>
+            <h3>Grow</h3>
+            <p>Increase Revenue</p>
+          </div>
+
+          <div class="feature-tile">
+            <div class="feature-icon">▦</div>
+            <h3>Manage</h3>
+            <p>All in One Place</p>
+          </div>
+
+          <div class="feature-tile">
+            <div class="feature-icon">◎</div>
+            <h3>Scale</h3>
+            <p>Across Sectors</p>
+          </div>
+
+        </div>
+
+        <div class="card-foot">
+          <span class="pulse-dot"></span>
+          Everything connected. One clear view.
+        </div>
+
+      </aside>
+    </main>
+
+    <!-- FEATURES -->
+    <section id="features" class="below-fold">
+
+      <div class="section-label">
+        ONE PLATFORM. COMPLETE CONTROL.
+      </div>
+
+      <h2>
+        Every operation,
+        <span class="gradient-text">working together.</span>
+      </h2>
+
+      <div class="module-preview">
+
+        <div>
+          <b>01</b>
+          <strong>Sales & CRM</strong>
+          <span>Customers, leads and follow-ups</span>
+        </div>
+
+        <div>
+          <b>02</b>
+          <strong>Finance</strong>
+          <span>Invoices, expenses and reports</span>
+        </div>
+
+        <div>
+          <b>03</b>
+          <strong>People & HR</strong>
+          <span>Teams, attendance and hiring</span>
+        </div>
+
+        <div>
+          <b>04</b>
+          <strong>Operations</strong>
+          <span>Inventory, projects and workflow</span>
+        </div>
+
+      </div>
+    </section>
+  </section>
+
+  <!-- LOGIN / SIGNUP -->
+  <section id="auth" class="screen auth-screen hidden">
+
+    <div class="auth-shell">
+
+      <button class="back-link" data-go="landing">
+        ← Back to home
+      </button>
+
+      <div class="auth-brand brand">
+        <span class="brand-mark">A</span>
+        <span>Auto<span class="gradient-text">Max</span></span>
+      </div>
+
+      <div class="auth-panel glass-card">
+
+        <div class="section-label">WELCOME TO AUTOMAX</div>
+
+        <h1 id="authTitle">
+          Build your business,
+          <span class="gradient-text">your way.</span>
+        </h1>
+
+        <p class="muted" id="authSubtitle">
+          Sign in to your workspace or create your account.
+        </p>
+
+        <div class="auth-tabs">
+          <button id="loginTab" class="auth-tab active">Log in</button>
+          <button id="signupTab" class="auth-tab">Create account</button>
+        </div>
+
+        <form id="authForm">
+
+          <label id="nameField" class="field hidden">
+            Your name
+            <input id="name" type="text" placeholder="Enter your name">
+          </label>
+
+          <label class="field">
+            Email address
+            <input id="email" type="email" placeholder="you@company.com" required>
+          </label>
+
+          <label class="field">
+            Password
+            <input id="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+          </label>
+
+          <button id="authSubmit" class="button button-primary button-full" type="submit">
+            Log in →
+          </button>
+
+        </form>
+
+        <p class="auth-note" id="authNote">
+          Your workspace is protected. Use your own account details.
+        </p>
+
+        <div class="demo-divider"><span>OR</span></div>
+
+        <button id="demoButton" class="button button-outline button-full">
+          Continue in demo mode
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRY SELECTION -->
+  <section id="industry" class="screen setup-screen hidden">
+
+    <div class="setup-top">
+
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <span>Auto<span class="gradient-text">Max</span></span>
+      </div>
+
+      <span class="step-label">SETUP <b>01 / 01</b></span>
+
+    </div>
+
+    <div class="setup-content">
+
+      <div class="section-label">
+        LET'S PERSONALIZE YOUR WORKSPACE
+      </div>
+
+      <h1>
+        What does your<br>
+        <span class="gradient-text">business do?</span>
+      </h1>
+
+      <p class="muted">
+        Choose the closest match. You can change this later.
+      </p>
+
+      <div class="industry-grid" id="industryGrid">
+
+        <button class="industry-option" data-industry="Manufacturing">
+          <span>⚙</span>
+          <b>Manufacturing</b>
+          <small>Production & factories</small>
+        </button>
+
+        <button class="industry-option" data-industry="Retail & E-commerce">
+          <span>▣</span>
+          <b>Retail & E-commerce</b>
+          <small>Stores & online sales</small>
+        </button>
+
+        <button class="industry-option" data-industry="Professional Services">
+          <span>◇</span>
+          <b>Professional Services</b>
+          <small>Consulting & agencies</small>
+        </button>
+
+        <button class="industry-option" data-industry="Healthcare">
+          <span>✚</span>
+          <b>Healthcare</b>
+          <small>Clinics & care services</small>
+        </button>
+
+        <button class="industry-option" data-industry="Education">
+          <span>▤</span>
+          <b>Education</b>
+          <small>Schools & learning</small>
+        </button>
+
+        <button class="industry-option" data-industry="Construction">
+          <span>⌂</span>
+          <b>Construction</b>
+          <small>Projects & contractors</small>
+        </button>
+
+        <button class="industry-option" data-industry="Technology">
+          <span>⌘</span>
+          <b>Technology</b>
+          <small>IT & software</small>
+        </button>
+
+        <button class="industry-option" data-industry="Other">
+          <span>✦</span>
+          <b>Other</b>
+          <small>Something different</small>
+        </button>
+
+      </div>
+
+      <button id="continueSetup" class="button button-primary setup-continue" disabled>
+        Continue to dashboard →
+      </button>
+
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="screen dashboard-screen hidden">
+
+    <aside class="sidebar">
+
+      <a class="brand sidebar-brand" href="#">
+        <span class="brand-mark">A</span>
+        <span>Auto<span class="gradient-text">Max</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+
+      <nav class="side-nav">
+
+        <button class="nav-item active" data-page="overview">
+          <span>⌂</span> Overview
+        </button>
+
+        <button class="nav-item" data-page="sales">
+          <span>↗</span> Sales & CRM
+        </button>
+
+        <button class="nav-item" data-page="finance">
+          <span>◈</span> Finance
+        </button>
+
+        <button class="nav-item" data-page="people">
+          <span>♙</span> People & HR
+        </button>
+
+        <button class="nav-item" data-page="operations">
+          <span>⚙</span> Operations
+        </button>
+
+        <button class="nav-item" data-page="projects">
+          <span>▦</span> Projects
+        </button>
+
+        <button class="nav-item" data-page="reports">
+          <span>▥</span> Reports
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="help-card">
+          <span>✦</span>
+          <b>Need a hand?</b>
+          <small>Your workspace, your way.</small>
+        </div>
+
+        <button id="logoutButton" class="nav-item logout">
+          <span>↪</span> Log out
+        </button>
+
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+      <header class="dash-header">
+
+        <div>
+          <div class="section-label">YOUR COMMAND CENTER</div>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+
+        <div class="user-chip">
+          <div class="avatar" id="avatar">A</div>
+          <div>
+            <b id="userName">Your workspace</b>
+            <small id="userIndustry">Business workspace</small>
+          </div>
+        </div>
+
+      </header>
+
+      <div class="welcome-banner">
+
+        <div>
+          <div class="section-label">AUTOMAX WORKSPACE</div>
+          <h2 id="welcomeTitle">Welcome back.</h2>
+          <p>Here’s your business at a glance. Your next step starts here.</p>
+        </div>
+
+        <div class="banner-orb">A</div>
+
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <span>WORKFLOWS</span>
+          <strong id="workflowCount">08</strong>
+          <small><i class="positive">●</i> Ready to organize</small>
+        </article>
+
+        <article class="stat-card">
+          <span>ACTIVE MODULES</span>
+          <strong>06</strong>
+          <small><i class="positive">●</i> Connected workspace</small>
+        </article>
+
+        <article class="stat-card">
+          <span>YOUR INDUSTRY</span>
+          <strong class="industry-stat" id="industryStat">Other</strong>
+          <small>Workspace category</small>
+        </article>
+
+      </div>
+
+      <div class="content-grid">
+
+        <section class="panel quick-panel">
+
+          <div class="panel-heading">
+            <div>
+              <div class="section-label">GET THINGS MOVING</div>
+              <h3>Quick actions</h3>
+            </div>
+            <span class="panel-icon">✦</span>
+          </div>
+
+          <div class="quick-actions">
+
+            <button class="quick-action" data-action="Create a task">
+              <span>＋</span>
+              <b>Create a task</b>
+              <small>Plan your next step</small>
+            </button>
+
+            <button class="quick-action" data-action="Add a customer">
+              <span>♙</span>
+              <b>Add a customer</b>
+              <small>Grow your network</small>
+            </button>
+
+            <button class="quick-action" data-action="Create an invoice">
+              <span>▤</span>
+              <b>Create an invoice</b>
+              <small>Keep finance organized</small>
+            </button>
+
+            <button class="quick-action" data-action="Build a workflow">
+              <span>ϟ</span>
+              <b>Build a workflow</b>
+              <small>Automate repeat work</small>
+            </button>
+
+          </div>
+        </section>
+
+        <section class="panel activity-panel">
+
+          <div class="panel-heading">
+            <div>
+              <div class="section-label">YOUR WORKSPACE</div>
+              <h3>Recent activity</h3>
+            </div>
+            <span class="live-badge"><i></i> LIVE</span>
+          </div>
+
+          <div id="activityList" class="activity-list">
+            <div class="empty-state">
+              <span>✧</span>
+              <b>Your activity will appear here</b>
+              <small>Use a quick action to get started.</small>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+
+      <footer class="dash-footer">
+        AutoMax <span>·</span> One Platform. Every Possibility.
+      </footer>
+
+    </main>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="automaxlscript.js"></script>
+
+</body>
+</html>
